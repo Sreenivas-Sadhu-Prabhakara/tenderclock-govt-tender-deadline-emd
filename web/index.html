@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>TenderClock — Govt-Tender Deadline &amp; EMD Vault · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> TenderClock <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your register is stored"></span>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Government e-tenders · India</p>
+    <h1>Tender deadlines and EMD refunds, in one place</h1>
+    <p class="lede">Small contractors run many live tenders at once across GeM, CPWD, state PWD and municipal portals. Miss a closing time and the bid is gone; forget an earnest-money deposit and it is never chased back. TenderClock keeps each tender, drives its documents to bid-ready, and runs the 30-day EMD refund clock after the result.</p>
+    <div class="who">
+      <span class="pill">Contractors bidding GeM, CPWD, PWD and municipal e-tenders</span>
+      <span class="pill reg">GFR 2017 rule 170 · OM F.1/2/2022-PPD</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="week" aria-pressed="true">This week</button>
+    <button type="button" data-tab="tenders" aria-pressed="false">All tenders</button>
+    <button type="button" data-tab="edit" aria-pressed="false">Add or edit a tender</button>
+    <button type="button" data-tab="checklist" aria-pressed="false">Bid checklist</button>
+    <button type="button" data-tab="emd" aria-pressed="false">EMD vault</button>
+    <button type="button" data-tab="data" aria-pressed="false">Data &amp; settings</button>
+  </nav>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+
+  <!-- ───────── this week ───────── -->
+  <section class="card panel" id="panel-week">
+    <h2>What needs you now</h2>
+    <p class="note" id="week-asof"></p>
+    <div id="week-body"></div>
+    <p class="note">This reads from your register and from the clock on this machine. A tender you have not added cannot appear, and a closing time you did not record is shown as unknown rather than guessed. Nothing that needs a decision is hidden — a missing closing date, an undecided result and an unchased deposit each get their own line above.</p>
+  </section>
+
+  <!-- ───────── all tenders ───────── -->
+  <section class="card panel" id="panel-tenders" hidden>
+    <h2>All tenders, soonest to close first</h2>
+    <div class="counts" id="tender-counts"></div>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown board" id="tender-table">
+        <thead>
+          <tr>
+            <th>Closing</th><th>Tender</th><th>Portal</th><th>ABC</th>
+            <th>EMD</th><th>Ready</th><th>Stage</th><th>Refund</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="tender-empty" hidden>No tenders yet. Add one under <strong>Add or edit a tender</strong>.</p>
+    <p class="note">Red is closed or closing inside the final reminder; amber is an earlier reminder, a missing closing date, or an EMD to sort out; green has time. A tender is <em>ready to submit</em> only when every checklist item is ticked, its EMD is in place, and it is still open — never on an empty checklist.</p>
+  </section>
+
+  <!-- ───────── add / edit ───────── -->
+  <section class="card panel" id="panel-edit" hidden>
+    <h2 id="edit-title">Add a tender</h2>
+    <form id="tender-form" autocomplete="off">
+      <input type="hidden" id="t-id">
+      <div class="row2">
+        <div class="field">
+          <label for="t-ref">Tender reference <span class="hint">as printed on the notice</span></label>
+          <div class="inp"><input type="text" id="t-ref" placeholder="GEM/2026/B/123456"></div>
+        </div>
+        <div class="field">
+          <label for="t-portal">Portal</label>
+          <select id="t-portal"></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="t-work">Work / supply <span class="hint">what the tender is for</span></label>
+        <div class="inp"><input type="text" id="t-work" placeholder="Supply of bitumen, Division 2"></div>
+      </div>
+      <div class="field">
+        <label for="t-dept">Department / authority <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="t-dept" placeholder="State PWD, Roads Division"></div>
+      </div>
+      <div class="field">
+        <label for="t-abc">Estimated cost (ABC), in rupees <span class="hint">optional — used only to sanity-check the EMD</span></label>
+        <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="t-abc" inputmode="decimal" placeholder="1,00,00,000"></div>
+      </div>
+
+      <h3 class="sub">Deadlines</h3>
+      <p class="hint">A tender closes at a stated time of day, not at midnight. Record the closing time — without it, on the closing day the tool can only tell you the time is unknown, never that you still have the day.</p>
+      <div class="row2">
+        <div class="field">
+          <label for="t-sub-date">Submission closes — date</label>
+          <div class="inp"><input type="date" id="t-sub-date"></div>
+        </div>
+        <div class="field">
+          <label for="t-sub-time">Submission closes — time</label>
+          <div class="inp"><input type="time" id="t-sub-time"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="t-pre-date">Pre-bid meeting — date <span class="hint">optional, a separate clock</span></label>
+          <div class="inp"><input type="date" id="t-pre-date"></div>
+        </div>
+        <div class="field">
+          <label for="t-pre-time">Pre-bid meeting — time</label>
+          <div class="inp"><input type="time" id="t-pre-time"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Earnest money deposit (EMD)</h3>
+      <div class="toggles">
+        <label for="t-emd-req"><input type="checkbox" id="t-emd-req"> This tender requires an EMD</label>
+        <label for="t-emd-exempt"><input type="checkbox" id="t-emd-exempt"> I claim EMD exemption (MSE / startup)</label>
+      </div>
+      <div class="field">
+        <label for="t-emd-basis">Exemption basis <span class="hint">e.g. Udyam number — attach proof with the bid</span></label>
+        <div class="inp"><input type="text" id="t-emd-basis" placeholder="Udyam-XX-00-0000000 (micro)"></div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="t-emd-amt">EMD amount from the notice, in rupees</label>
+          <div class="inp has-pre"><span class="pre">₹</span><input type="text" id="t-emd-amt" inputmode="decimal" placeholder="2,00,000"></div>
+        </div>
+        <div class="field">
+          <label for="t-emd-inst">Instrument</label>
+          <select id="t-emd-inst"></select>
+        </div>
+      </div>
+      <p class="note" id="band-note" hidden></p>
+      <div class="row2">
+        <div class="field">
+          <label for="t-emd-ref">Instrument reference <span class="hint">DD / BG / UTR number</span></label>
+          <div class="inp"><input type="text" id="t-emd-ref"></div>
+        </div>
+        <div class="field">
+          <label for="t-emd-paid">EMD paid on</label>
+          <div class="inp"><input type="date" id="t-emd-paid"></div>
+        </div>
+      </div>
+
+      <h3 class="sub">Result &amp; refund</h3>
+      <div class="row2">
+        <div class="field">
+          <label for="t-stage">Stage</label>
+          <select id="t-stage"></select>
+        </div>
+        <div class="field">
+          <label for="t-decided">Result date <span class="hint">award, or first-stage result in a two-stage bid — starts the refund clock</span></label>
+          <div class="inp"><input type="date" id="t-decided"></div>
+        </div>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="t-emd-released">EMD released / refunded on <span class="hint">leave empty until it comes back</span></label>
+          <div class="inp"><input type="date" id="t-emd-released"></div>
+        </div>
+        <div class="field">
+          <label for="t-emd-relref">Release reference <span class="hint">optional</span></label>
+          <div class="inp"><input type="text" id="t-emd-relref"></div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="t-notes">Notes <span class="hint">optional</span></label>
+        <div class="inp"><input type="text" id="t-notes"></div>
+      </div>
+
+      <div class="btnrow">
+        <button class="btn primary" type="submit">Save tender</button>
+        <button class="btn ghost" type="button" id="edit-starter">Add the starter document list</button>
+        <button class="btn ghost" type="reset" id="edit-clear">Clear the form</button>
+      </div>
+      <p class="note">The starter document list is a generic starting point for a government bid, not a prescribed list — edit it for the tender in front of you under <strong>Bid checklist</strong> once the tender is saved.</p>
+    </form>
+  </section>
+
+  <!-- ───────── bid checklist ───────── -->
+  <section class="card panel" id="panel-checklist" hidden>
+    <h2>Bid checklist</h2>
+    <div class="field">
+      <label for="checklist-pick">Tender</label>
+      <select id="checklist-pick"></select>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" type="button" id="checklist-add-starter">Add the starter document list to this tender</button>
+      <button class="btn ghost" type="button" id="checklist-print">Print this sheet</button>
+    </div>
+    <div id="checklist-body"></div>
+  </section>
+
+  <!-- ───────── EMD vault ───────── -->
+  <section class="card panel" id="panel-emd" hidden>
+    <h2>EMD vault — money out, and on its way back</h2>
+    <div class="counts" id="emd-counts"></div>
+    <div class="tablewrap" tabindex="0">
+      <table class="breakdown board" id="emd-table">
+        <thead>
+          <tr><th>Tender</th><th>Amount</th><th>Instrument</th><th>Paid</th><th>Stage</th><th>Refund</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="empty" id="emd-empty" hidden>No EMD recorded on any tender yet.</p>
+    <p class="note">The refund clock starts on the <strong>result date</strong> you record — the award, or the first-stage result in a two-packet or two-stage bid — not the submission date. GFR rule 170 (as amended by OM F.1/2/2022-PPD, 1 April 2022) sets the outer limit for an unsuccessful bidder at the 30th day after award; change that period under Data &amp; settings if your tender or state rules differ. A winning bid's EMD is usually returned or adjusted on furnishing the performance security.</p>
+  </section>
+
+  <!-- ───────── data & settings ───────── -->
+  <section class="card panel" id="panel-data" hidden>
+    <h2>Data and settings</h2>
+
+    <h3 class="sub">Your firm</h3>
+    <div class="field">
+      <label for="b-name">Firm name</label>
+      <div class="inp"><input type="text" id="b-name"></div>
+    </div>
+    <div class="toggles">
+      <label for="b-mse"><input type="checkbox" id="b-mse"> We are a micro/small enterprise or recognised startup <span class="hint">pre-ticks the exemption on a new tender; eligibility rests on your own Udyam / DPIIT registration</span></label>
+    </div>
+
+    <h3 class="sub">Reminder tiers before a tender closes</h3>
+    <p class="hint">Days before the submission deadline at which a tender escalates on the board. Defaults 14, 7 and 2 — this tool's own convention, not a rule. Set your own.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="s-notice">First reminder</label>
+        <div class="inp has-suf"><input type="number" id="s-notice" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="s-warn">Second reminder</label>
+        <div class="inp has-suf"><input type="number" id="s-warn" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="s-urgent">Final reminder</label>
+        <div class="inp has-suf"><input type="number" id="s-urgent" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">EMD rules <span class="basis statute">check against your tender</span></h3>
+    <p class="hint">The defaults are the central-government goods-tender figures of <strong>GFR 2017 rule 170</strong> as amended by <strong>OM F.1/2/2022-PPD (1 April 2022)</strong>: bid security of 2% to 5% of the estimated value, returned to an unsuccessful bidder by the 30th day after award. Works contracts and state rules commonly differ — read the figures from your own tender notice and set them here. Enter the band as whole-number percentages.</p>
+    <div class="row3">
+      <div class="field">
+        <label for="s-refund">Refund due within</label>
+        <div class="inp has-suf"><input type="number" id="s-refund" min="0" max="3650" step="1"><span class="suf">days</span></div>
+      </div>
+      <div class="field">
+        <label for="s-emd-min">EMD band, minimum</label>
+        <div class="inp has-suf"><input type="number" id="s-emd-min" min="0" max="100" step="1"><span class="suf">%</span></div>
+      </div>
+      <div class="field">
+        <label for="s-emd-max">EMD band, maximum</label>
+        <div class="inp has-suf"><input type="number" id="s-emd-max" min="0" max="100" step="1"><span class="suf">%</span></div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="settings-save">Save these settings</button>
+      <button class="btn ghost" type="button" id="settings-reset">Back to the defaults</button>
+    </div>
+
+    <h3 class="sub">Export and import</h3>
+    <p class="hint">The whole register exports as one CSV you can open in any spreadsheet and bring back. Money is written in plain rupees. Checklist ticks are not carried in the file; an imported tender comes in with no checklist, which you can re-add.</p>
+    <div class="btnrow">
+      <a class="btn ghost" id="export-link" href="api/register.csv" download="tender-register.csv">Download the register</a>
+    </div>
+    <div class="field">
+      <label for="import-file">Import a CSV</label>
+      <input type="file" id="import-file" accept=".csv,text/csv">
+    </div>
+    <div class="field">
+      <label for="import-mode">How to import</label>
+      <select id="import-mode">
+        <option value="merge">Merge into what is already here</option>
+        <option value="replace">Replace every tender</option>
+      </select>
+    </div>
+    <div class="btnrow">
+      <button class="btn primary" type="button" id="import-run">Import</button>
+    </div>
+    <div id="import-report"></div>
+
+    <h3 class="sub">Where your data lives</h3>
+    <p class="hint">Everything is in one JSON file, written owner-readable only. Back it up by copying that file. No bid document is ever uploaded or stored — record only a reference to where you keep the paper. This tool makes no outbound request of any kind.</p>
+    <pre tabindex="0" id="data-file-full"></pre>
+
+    <h3 class="sub">Official portals</h3>
+    <p class="hint">This tool has no connection to any portal and never contacts one. Plain text to copy into your own browser.</p>
+    <pre tabindex="0">GeM — Government e-Marketplace     https://gem.gov.in
+Central Public Procurement Portal  https://eprocure.gov.in
+CPWD                               https://cpwd.gov.in
+IREPS (Railways)                   https://www.ireps.gov.in
+
+Your state PWD / municipal e-procurement portal, and the tender notice itself,
+are where the dates, the EMD and the refund terms actually come from. Nothing
+here is checked against any of them.</pre>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span>No network access. No accounts. Your register stays on this machine.</span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

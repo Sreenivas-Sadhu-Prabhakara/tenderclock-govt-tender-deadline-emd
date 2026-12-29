@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>TenderClock — Govt-Tender Deadline &amp; EMD Vault · Open MSME</title>
+<meta name="description" content="A free, single-binary tool for small contractors bidding Indian government e-tenders: keep every live tender, drive its documents to bid-ready, and run the GFR rule 170 thirty-day EMD refund clock after the result — offline, on your own machine.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> TenderClock <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Government e-tenders · India</p>
+    <h1>Tender deadlines and EMD refunds, in one place</h1>
+    <p class="lede">A small contractor bids many tenders at once, across GeM, CPWD, the state PWD and municipal portals. Two things quietly cost money: a submission window that closes at a stated time while you are looking at the wrong tender, and an earnest-money deposit that nobody ever chases back after the result. TenderClock watches both.</p>
+    <div class="who">
+      <span class="pill">Contractors bidding GeM, CPWD, PWD and municipal e-tenders</span>
+      <span class="pill reg">GFR 2017 rule 170 · OM F.1/2/2022-PPD</span>
+      <span class="pill">One binary, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <p>You log each live tender — the portal, the work, the estimated cost (ABC), the earnest-money deposit, the pre-bid meeting and the submission closing — and the tool does four things with them.</p>
+
+    <p><strong>It opens on what needs you now.</strong> One screen: what closes in the next seven days, the pre-bid meetings in that window, and everything waiting on a decision or a chase. Nothing that needs action is hidden behind missing data — a tender with no closing date, a bid whose result you have not recorded, and an unreturned deposit each get their own line. The "all quiet" message appears only when every one of those lists is genuinely empty.</p>
+
+    <p><strong>It respects the closing time.</strong> A government tender closes at a stated minute, not at midnight. Record the closing time and the tool counts down to that instant and marks the tender <em>closed</em> the moment it passes — it will not tell you a tender is still open on the afternoon it shut. Where you have not recorded a closing time, the closing day reads "time not recorded — check the portal" rather than a confident countdown in either direction. The pre-bid meeting is a separate clock from the submission; one passing never moves the other.</p>
+
+    <p><strong>It drives the bid to ready.</strong> Each tender carries a document checklist. A tender is called <em>ready to submit</em> only when every item is ticked, the EMD is in place, and the tender is still open — an empty checklist is never "ready".</p>
+
+    <p><strong>It chases the EMD back.</strong> Once you record the result — the award, or the first-stage result in a two-stage bid — the thirty-day refund clock starts, and an unreturned deposit turns overdue so you chase it. A released deposit is never overdue; a decided bid with no result date recorded is flagged as needing one, never read as settled.</p>
+
+    <h2>Who it's for</h2>
+    <p>Small contractors and suppliers bidding Indian government e-tenders on GeM, the Central Public Procurement Portal, CPWD, the state PWD and municipal / urban-local-body portals — the firms without a dedicated tender cell, where the person who prepares the bid is also the person running the site.</p>
+
+    <h2>The rules it implements</h2>
+
+    <h3>Bid security (EMD) — 2% to 5% of the estimated value</h3>
+    <p><strong>General Financial Rules 2017, rule 170</strong> sets the bid security for a central-government goods tender at between two and five per cent of the estimated value. Micro and small enterprises and recognised startups are exempt on furnishing proof; medium enterprises are not. TenderClock never computes what your EMD "should" be — it takes the amount from your tender notice and only flags a figure that falls outside the 2%–5% band, because works contracts and state rules commonly use a different one. Both the band and the exemption are yours to set, and eligibility for the exemption rests on your own Udyam or DPIIT registration, which this tool does not check.</p>
+
+    <h3>Refund of the deposit — by the 30th day after award</h3>
+    <p><strong>GFR 2017 rule 170, as amended by OM F.1/2/2022-PPD of 1 April 2022</strong>: the bid security of an unsuccessful bidder is returned at the earliest after the final bid validity and latest on or before the thirtieth day after the award of the contract; in a two-packet or two-stage procurement, within thirty days of the first-stage result. A winning bidder's deposit is ordinarily returned or adjusted on furnishing the performance security. The refund clock runs from the result date you record — never from the submission date — and the thirty-day period is editable for state and works rules.</p>
+
+    <div class="note">
+      <p><strong>Read the figures from your own tender.</strong> The bid-security band and the refund period shipped here are the central-government goods-tender defaults under the General Financial Rules; a works contract, a state PWD tender and a municipal tender each set their own, and the notice-inviting-tender in front of you governs. Every figure in this tool is editable for exactly that reason.</p>
+      <p>This is a planning aid. It is not legal advice, it is not a bidding service, it submits nothing and it is connected to no portal. It knows only what you typed in: a tender you did not add cannot appear, a closing time you did not record is shown as unknown, and a date typed wrongly stays wrong. It does not decide eligibility, make any bid compliant, or guarantee a refund — it reminds you to act and shows the rule it is reminding you against.</p>
+    </div>
+
+    <h2>Features</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>This-week screen</h3><p>What closes in seven days, the pre-bid meetings, and everything needing a decision or a chase — with missing data surfaced, never hidden.</p></div>
+      <div class="feat"><h3>Closing-time aware</h3><p>Counts down to the stated minute and marks a tender closed when it passes. No closing time recorded means "check the portal", not a guess.</p></div>
+      <div class="feat"><h3>Bid-readiness checklist</h3><p>A document checklist per tender. "Ready to submit" means every item ticked, EMD in place, and still open — never an empty list.</p></div>
+      <div class="feat"><h3>EMD vault</h3><p>Every deposit, its instrument and amount, and its refund clock running from the result date to the thirtieth day after award.</p></div>
+      <div class="feat"><h3>Band sanity check</h3><p>Your EMD as a share of the ABC, in exact integer arithmetic, flagged when it falls outside the 2%–5% band of GFR rule 170.</p></div>
+      <div class="feat"><h3>Spreadsheet in and out</h3><p>The whole register exports and re-imports as one CSV, money in plain rupees, a warning per bad row rather than a refused file.</p></div>
+    </div>
+
+    <h2>A worked example</h2>
+    <p class="note">These figures are made up to show the shape — the tool starts empty and you type in your own.</p>
+    <p>A GeM tender for supply of bitumen, estimated cost <strong>₹1,00,00,000</strong> (one crore). The notice asks for an EMD of <strong>₹2,00,000</strong>. TenderClock works that out as <strong>2.00%</strong> of the ABC — inside the 2%–5% band, so no flag. Bids close <strong>20 January at 15:00</strong>. At 11:00 that morning the board reads "closes today at 15:00 (4 hours left)"; at 15:01 it reads <strong>closed</strong>. The firm loses the bid; the result is recorded on <strong>10 February</strong>. The refund clock runs thirty days to <strong>12 March</strong>. On 13 March, with no release recorded, the EMD turns <strong>overdue</strong> and appears under "EMD to chase" on the this-week screen.</p>
+
+    <h2>Install &amp; run</h2>
+    <p>One binary, nothing outside the Go standard library. With Go 1.25 or later:</p>
+    <pre tabindex="0"># build it once, then run the binary anywhere
+go build -o tenderclock-govt-tender-deadline-emd .
+./tenderclock-govt-tender-deadline-emd
+
+# or run it straight from source
+go run .
+
+# choose a different port or data file
+./tenderclock-govt-tender-deadline-emd -addr 127.0.0.1:8137 -data ~/tenders.json
+
+# run the tests
+go test ./...</pre>
+    <p>Then open <code>http://127.0.0.1:8080/</code>. It binds to the loopback address, so it is not reachable from your network unless you deliberately change <code>-addr</code>.</p>
+
+    <h2>What it stores</h2>
+    <p>One JSON file, at the path given by <code>-data</code>, written owner-readable only and written atomically — to a temporary file in the same directory, then renamed into place — so an interrupted write cannot corrupt what you had. Back it up by copying that one file. An empty or truncated file is refused rather than opened as a fresh register, so a damaged file can never silently wipe your bid book.</p>
+    <p><strong>No bid document is ever uploaded or stored.</strong> You record a reference to where the paper is kept; the tool never reads it. It makes <strong>no outbound network call of any kind</strong> — no account, no telemetry, no update check, no third-party script or font, and no connection to any tendering portal. The portal addresses in the interface are plain text to copy into your own browser.</p>
+
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

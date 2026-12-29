@@ -1,0 +1,19 @@
+# the built binary
+/tenderclock-govt-tender-deadline-emd
+/tenderclock-govt-tender-deadline-emd.exe
+
+# the register — these are the owner's tenders and EMD records, never commit them
+*-data.json
+*-data.json.tmp-*
+tenders.csv
+tender-register.csv
+
+# work and temp
+.tmp/
+
+# editor and OS litter
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
